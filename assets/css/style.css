@@ -202,7 +202,7 @@ fieldset{border:0;min-width:0}
 .cotiza{background:#000;color:#fff;padding:var(--sec) var(--pad)}
 .cotiza .cab p{color:#a9acb2}
 .cot{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:start}
-.taller{position:sticky;top:24px;height:calc(100vh - 48px);max-height:860px;min-height:440px;border-radius:var(--r);overflow:hidden;--tinte:#8b929b;transition:--tinte .6s ease;
+.taller{position:relative;height:calc(100vh - 48px);max-height:860px;min-height:440px;border-radius:var(--r);overflow:hidden;--tinte:#8b929b;transition:--tinte .6s ease;
   background:radial-gradient(70% 60% at 50% 46%,color-mix(in srgb,var(--tinte) 78%,#26272b),color-mix(in srgb,var(--tinte) 30%,#08090a) 58%,#050506 100%)}
 .taller::before{content:'';position:absolute;inset:68% 0 0;background:linear-gradient(rgba(255,255,255,var(--brillo,.1)),transparent 40%),linear-gradient(transparent,rgba(0,0,0,.7))}
 .taller::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,var(--brillo,.1)) 46%,transparent 56%);mix-blend-mode:screen;transition:opacity .5s}
@@ -273,7 +273,7 @@ fieldset{border:0;min-width:0}
   .tile{aspect-ratio:4/5}
   .vender .error,.vender .btn{grid-column:1}
   .vender .btn{justify-self:stretch}
-  .taller{top:8px;height:48vh;height:48svh;min-height:300px;z-index:5;box-shadow:0 14px 30px #000}
+  .taller{height:48vh;height:48svh;min-height:300px}
   .taller__pista{display:none}
   .taller__modo{top:10px}
   .taller__nombre{left:16px;bottom:12px}
