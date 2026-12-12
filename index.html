@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero1.webp" media="(min-aspect-ratio: 4001/5000)">
-<link rel="preload" as="image" href="assets/img/hero1-v.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/video/ch1.jpg" media="(min-aspect-ratio: 4001/5000)">
+<link rel="preload" as="image" href="assets/video/ch1-m.jpg" media="(max-aspect-ratio: 4/5)">
 <link rel="stylesheet" href="assets/css/lqip.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>(function(d){d.className='js';var s;try{s=sessionStorage.getItem('aes2');sessionStorage.setItem('aes2',1)}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.className+=' rm';else if(!s&&!location.hash)d.className+=' intro'})(document.documentElement)</script>
+<script>(function(d){d.className='js';var s;try{s=sessionStorage.getItem('aes3');sessionStorage.setItem('aes3',1)}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.className+=' rm';else if(!s&&!location.hash)d.className+=' intro'})(document.documentElement)</script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -44,7 +44,10 @@
 <main id="contenido">
 <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Lo que hacemos">
   <article class="slide on" aria-label="1 de 3">
-    <div class="ph ph-hero1 slide__foto"><picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero1-v.webp"><img src="assets/img/hero1.webp" width="2400" height="1500" alt="Auto deportivo oscuro en una nave, con humo y luz rasante" fetchpriority="high" decoding="async" draggable="false"></picture></div>
+    <div class="slide__foto" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/video/ch1-m.jpg"><img src="assets/video/ch1.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <video data-v="ch1" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    </div>
     <div class="slide__txt">
       <p class="slide__k">Protección</p>
       <h1>Tu auto en su<br>mejor versión.</h1>
@@ -53,7 +56,10 @@
     </div>
   </article>
   <article class="slide" aria-label="2 de 3" inert>
-    <div class="ph ph-hero2 slide__foto"><picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero2-v.webp"><img src="assets/img/hero2.webp" width="2400" height="1500" alt="SUV deportiva verde bajo luz teatral" loading="lazy" decoding="async" draggable="false"></picture></div>
+    <div class="slide__foto" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/video/ch2-m.jpg"><img src="assets/video/ch2.jpg" alt="" width="1920" height="1080" loading="lazy"></picture>
+      <video data-v="ch2" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    </div>
     <div class="slide__txt">
       <p class="slide__k">Personalización</p>
       <h2>Hazlo<br>inconfundible.</h2>
@@ -62,7 +68,10 @@
     </div>
   </article>
   <article class="slide" aria-label="3 de 3" inert>
-    <div class="ph ph-hero3 slide__foto"><picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero3-v.webp"><img src="assets/img/hero3.webp" width="2400" height="1500" alt="Auto deportivo exhibido en una sala amplia" loading="lazy" decoding="async" draggable="false"></picture></div>
+    <div class="slide__foto" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/video/ch3-m.jpg"><img src="assets/video/ch3.jpg" alt="" width="1920" height="1080" loading="lazy"></picture>
+      <video data-v="ch3" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    </div>
     <div class="slide__txt">
       <p class="slide__k">Compraventa</p>
       <h2>El siguiente<br>puede ser tuyo.</h2>
@@ -79,6 +88,17 @@
 <section class="intro-txt">
   <h2 class="palabras">No se trata solo de autos, se trata de todo lo que podemos hacer por ellos.</h2>
   <p data-rv>Protección, personalización y compra / venta / consigna. Todo lo que tu auto necesita, en un solo lugar.</p>
+</section>
+
+<section class="giro" aria-label="Del detalle al rin de tu color">
+  <div class="giro__fija">
+    <div class="giro__fondo"></div>
+    <div class="giro__video"><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-label="Llanta de un deportivo rojo girando"></video></div>
+    <canvas class="giro__3d" role="img" aria-label="Rin en tres dimensiones que cambia de color"></canvas>
+    <p class="giro__t giro__t1">Todo empieza<br>en un detalle.</p>
+    <p class="giro__t giro__t2">Ahora hazlo<br>tuyo.</p>
+    <div class="giro__color"><p><strong id="g-color">Titanio</strong><span id="g-acab">Metalizado</span></p><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><a class="btn btn--blanco" href="#cotiza">Elegir el mío</a></div>
+  </div>
 </section>
 
 <section class="servicios" id="servicios" aria-labelledby="h-serv">
@@ -158,21 +178,28 @@
 </section>
 
 <section class="cotiza" id="cotiza" aria-labelledby="h-cot">
-  <header class="cab" data-rv><h2 id="h-cot">Arma tu cotización</h2><p>Elige lo que quieres para tu auto. El mensaje se escribe solo y tú decides si lo mandas.</p></header>
+  <header class="cab" data-rv><h2 id="h-cot">Arma tu cotización</h2><p>Píntalo, gíralo y mándanos el mensaje. Se escribe solo y tú decides si lo envías.</p></header>
   <form class="cot" id="cot">
-    <div class="cot__pasos">
-      <fieldset><legend>1 · Servicios</legend><div class="chips"><label class="chip"><input type="checkbox" name="serv" value="Detallado"><span>Detallado</span></label><label class="chip"><input type="checkbox" name="serv" value="Wrap" checked><span>Wrap</span></label><label class="chip"><input type="checkbox" name="serv" value="PPF"><span>PPF</span></label><label class="chip"><input type="checkbox" name="serv" value="Cerámico"><span>Cerámico</span></label><label class="chip"><input type="checkbox" name="serv" value="Rines"><span>Rines</span></label></div></fieldset>
-      <fieldset class="solo-wrap"><legend>2 · Color del wrap: <output id="colorN">Verde bosque</output></legend>
-        <div class="colores"><label title="Negro piano"><input type="radio" name="color" value="Negro piano"><span class="muestra" style="--c:#0b0c0f" aria-hidden="true"></span><span class="sr">Negro piano</span></label><label title="Blanco perla"><input type="radio" name="color" value="Blanco perla"><span class="muestra" style="--c:#e8e8e4" aria-hidden="true"></span><span class="sr">Blanco perla</span></label><label title="Gris acero"><input type="radio" name="color" value="Gris acero"><span class="muestra" style="--c:#70757c" aria-hidden="true"></span><span class="sr">Gris acero</span></label><label title="Arena"><input type="radio" name="color" value="Arena"><span class="muestra" style="--c:#b7a27f" aria-hidden="true"></span><span class="sr">Arena</span></label><label title="Naranja"><input type="radio" name="color" value="Naranja"><span class="muestra" style="--c:#e8500f" aria-hidden="true"></span><span class="sr">Naranja</span></label><label title="Amarillo"><input type="radio" name="color" value="Amarillo"><span class="muestra" style="--c:#f2bd00" aria-hidden="true"></span><span class="sr">Amarillo</span></label><label title="Verde lima"><input type="radio" name="color" value="Verde lima"><span class="muestra" style="--c:#8fc41a" aria-hidden="true"></span><span class="sr">Verde lima</span></label><label title="Verde bosque"><input type="radio" name="color" value="Verde bosque" checked><span class="muestra" style="--c:#143f2a" aria-hidden="true"></span><span class="sr">Verde bosque</span></label><label title="Azul"><input type="radio" name="color" value="Azul"><span class="muestra" style="--c:#0f4fc4" aria-hidden="true"></span><span class="sr">Azul</span></label><label title="Morado"><input type="radio" name="color" value="Morado"><span class="muestra" style="--c:#5a1f93" aria-hidden="true"></span><span class="sr">Morado</span></label><label title="Rojo"><input type="radio" name="color" value="Rojo"><span class="muestra" style="--c:#c20f16" aria-hidden="true"></span><span class="sr">Rojo</span></label><label title="Cobre"><input type="radio" name="color" value="Cobre"><span class="muestra" style="--c:#a4552f" aria-hidden="true"></span><span class="sr">Cobre</span></label></div>
-        <div class="chips"><label class="chip"><input type="radio" name="acab" value="Brillante"><span>Brillante</span></label><label class="chip"><input type="radio" name="acab" value="Satinado" checked><span>Satinado</span></label><label class="chip"><input type="radio" name="acab" value="Mate"><span>Mate</span></label><label class="chip"><input type="radio" name="acab" value="Metalizado"><span>Metalizado</span></label></div>
-      </fieldset>
-      <fieldset><legend><span class="num">3</span> · Tu auto</legend><label class="campo"><span>Marca, modelo y año</span><input type="text" name="auto" autocomplete="off" maxlength="80"></label></fieldset>
+    <div class="taller">
+      <canvas class="taller__3d" role="img" aria-label="Vista previa en tres dimensiones del color elegido. Se puede girar arrastrando."></canvas>
+      <div class="taller__modo" role="radiogroup" aria-label="Qué quieres pintar">
+        <label><input type="radio" name="modo" value="rin" checked><span>Rin</span></label>
+        <label><input type="radio" name="modo" value="wrap"><span>Color de wrap</span></label>
+      </div>
+      <p class="taller__nombre" aria-hidden="true"><strong></strong><span></span></p>
+      <p class="taller__pista" aria-hidden="true">Arrástralo para girarlo</p>
     </div>
-    <div class="cot__res">
-      <p class="cot__k">Así nos llega tu mensaje</p>
-      <p class="globo" id="msg" aria-live="polite"></p>
-      <a class="btn btn--blanco" id="enviar" href="https://wa.me/525510728481?text=Hola%2C%20%C3%81lvarez%20Exotics%20Studio.%20Quiero%20cotizar%20un%20servicio." target="_blank" rel="noopener">Enviar por WhatsApp</a>
-      <p class="nota">Los colores y acabados disponibles se confirman en el estudio.</p>
+    <div class="cot__pasos">
+      <fieldset class="solo-rin"><legend>Color del rin: <output id="rinN">Titanio</output></legend><div class="colores"><label title="Titanio"><input type="radio" name="rinc" value="Titanio" data-hex="#8b929b" checked><span class="muestra" style="--c:#8b929b" aria-hidden="true"></span><span class="sr">Titanio</span></label><label title="Negro piano"><input type="radio" name="rinc" value="Negro piano" data-hex="#0b0c0f"><span class="muestra" style="--c:#0b0c0f" aria-hidden="true"></span><span class="sr">Negro piano</span></label><label title="Plata"><input type="radio" name="rinc" value="Plata" data-hex="#c9ccd2"><span class="muestra" style="--c:#c9ccd2" aria-hidden="true"></span><span class="sr">Plata</span></label><label title="Blanco perla"><input type="radio" name="rinc" value="Blanco perla" data-hex="#e8e8e4"><span class="muestra" style="--c:#e8e8e4" aria-hidden="true"></span><span class="sr">Blanco perla</span></label><label title="Bronce"><input type="radio" name="rinc" value="Bronce" data-hex="#8a6134"><span class="muestra" style="--c:#8a6134" aria-hidden="true"></span><span class="sr">Bronce</span></label><label title="Oro"><input type="radio" name="rinc" value="Oro" data-hex="#c9a14a"><span class="muestra" style="--c:#c9a14a" aria-hidden="true"></span><span class="sr">Oro</span></label><label title="Rojo"><input type="radio" name="rinc" value="Rojo" data-hex="#c20f16"><span class="muestra" style="--c:#c20f16" aria-hidden="true"></span><span class="sr">Rojo</span></label><label title="Naranja"><input type="radio" name="rinc" value="Naranja" data-hex="#e8500f"><span class="muestra" style="--c:#e8500f" aria-hidden="true"></span><span class="sr">Naranja</span></label><label title="Verde lima"><input type="radio" name="rinc" value="Verde lima" data-hex="#8fc41a"><span class="muestra" style="--c:#8fc41a" aria-hidden="true"></span><span class="sr">Verde lima</span></label><label title="Verde bosque"><input type="radio" name="rinc" value="Verde bosque" data-hex="#143f2a"><span class="muestra" style="--c:#143f2a" aria-hidden="true"></span><span class="sr">Verde bosque</span></label><label title="Azul"><input type="radio" name="rinc" value="Azul" data-hex="#0f4fc4"><span class="muestra" style="--c:#0f4fc4" aria-hidden="true"></span><span class="sr">Azul</span></label><label title="Morado"><input type="radio" name="rinc" value="Morado" data-hex="#5a1f93"><span class="muestra" style="--c:#5a1f93" aria-hidden="true"></span><span class="sr">Morado</span></label></div><div class="chips"><label class="chip"><input type="radio" name="rina" value="Brillante"><span>Brillante</span></label><label class="chip"><input type="radio" name="rina" value="Satinado"><span>Satinado</span></label><label class="chip"><input type="radio" name="rina" value="Mate"><span>Mate</span></label><label class="chip"><input type="radio" name="rina" value="Metalizado" checked><span>Metalizado</span></label></div></fieldset>
+      <fieldset class="solo-wrap"><legend>Color del wrap: <output id="colorN">Verde bosque</output></legend><div class="colores"><label title="Negro piano"><input type="radio" name="color" value="Negro piano" data-hex="#0b0c0f"><span class="muestra" style="--c:#0b0c0f" aria-hidden="true"></span><span class="sr">Negro piano</span></label><label title="Blanco perla"><input type="radio" name="color" value="Blanco perla" data-hex="#e8e8e4"><span class="muestra" style="--c:#e8e8e4" aria-hidden="true"></span><span class="sr">Blanco perla</span></label><label title="Gris acero"><input type="radio" name="color" value="Gris acero" data-hex="#70757c"><span class="muestra" style="--c:#70757c" aria-hidden="true"></span><span class="sr">Gris acero</span></label><label title="Arena"><input type="radio" name="color" value="Arena" data-hex="#b7a27f"><span class="muestra" style="--c:#b7a27f" aria-hidden="true"></span><span class="sr">Arena</span></label><label title="Naranja"><input type="radio" name="color" value="Naranja" data-hex="#e8500f"><span class="muestra" style="--c:#e8500f" aria-hidden="true"></span><span class="sr">Naranja</span></label><label title="Amarillo"><input type="radio" name="color" value="Amarillo" data-hex="#f2bd00"><span class="muestra" style="--c:#f2bd00" aria-hidden="true"></span><span class="sr">Amarillo</span></label><label title="Verde lima"><input type="radio" name="color" value="Verde lima" data-hex="#8fc41a"><span class="muestra" style="--c:#8fc41a" aria-hidden="true"></span><span class="sr">Verde lima</span></label><label title="Verde bosque"><input type="radio" name="color" value="Verde bosque" data-hex="#143f2a" checked><span class="muestra" style="--c:#143f2a" aria-hidden="true"></span><span class="sr">Verde bosque</span></label><label title="Azul"><input type="radio" name="color" value="Azul" data-hex="#0f4fc4"><span class="muestra" style="--c:#0f4fc4" aria-hidden="true"></span><span class="sr">Azul</span></label><label title="Morado"><input type="radio" name="color" value="Morado" data-hex="#5a1f93"><span class="muestra" style="--c:#5a1f93" aria-hidden="true"></span><span class="sr">Morado</span></label><label title="Rojo"><input type="radio" name="color" value="Rojo" data-hex="#c20f16"><span class="muestra" style="--c:#c20f16" aria-hidden="true"></span><span class="sr">Rojo</span></label><label title="Cobre"><input type="radio" name="color" value="Cobre" data-hex="#a4552f"><span class="muestra" style="--c:#a4552f" aria-hidden="true"></span><span class="sr">Cobre</span></label></div><div class="chips"><label class="chip"><input type="radio" name="acab" value="Brillante"><span>Brillante</span></label><label class="chip"><input type="radio" name="acab" value="Satinado" checked><span>Satinado</span></label><label class="chip"><input type="radio" name="acab" value="Mate"><span>Mate</span></label><label class="chip"><input type="radio" name="acab" value="Metalizado"><span>Metalizado</span></label></div></fieldset>
+      <fieldset><legend>Servicios</legend><div class="chips"><label class="chip"><input type="checkbox" name="serv" value="Detallado"><span>Detallado</span></label><label class="chip"><input type="checkbox" name="serv" value="Wrap"><span>Wrap</span></label><label class="chip"><input type="checkbox" name="serv" value="PPF"><span>PPF</span></label><label class="chip"><input type="checkbox" name="serv" value="Cerámico"><span>Cerámico</span></label><label class="chip"><input type="checkbox" name="serv" value="Rines" checked><span>Rines</span></label></div></fieldset>
+      <label class="campo"><span>Marca, modelo y año de tu auto</span><input type="text" name="auto" autocomplete="off" maxlength="80"></label>
+      <div class="cot__res">
+        <p class="cot__k">Así nos llega tu mensaje</p>
+        <p class="globo" id="msg" aria-live="polite"></p>
+        <a class="btn btn--blanco" id="enviar" href="https://wa.me/525510728481?text=Hola%2C%20%C3%81lvarez%20Exotics%20Studio.%20Quiero%20cotizar%20un%20servicio." target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <p class="nota">Los colores y acabados en pantalla son aproximados; los disponibles se confirman en el estudio.</p>
+      </div>
     </div>
   </form>
 </section>
@@ -211,7 +238,7 @@
 <footer class="pie">
   <span class="marca"><b>Álvarez Exotics</b><i>Studio</i></span>
   <nav><a href="#servicios">Servicios</a><a href="#autos">Autos</a><a href="#cotiza">Cotiza</a><a href="#catalogo">Rines y productos</a><a href="#visita">Visítanos</a></nav>
-  <p>Sitio de demostración. Las fotos son de referencia (Unsplash): no muestran trabajos, autos ni instalaciones del estudio. La marca usa un tratamiento tipográfico propuesto, no el logo oficial.</p>
+  <p>Sitio de demostración. Los videos (Pexels) y las fotos (Unsplash) son de referencia: no muestran trabajos, autos ni instalaciones del estudio; el cambio de color del video es un efecto digital. La marca usa un tratamiento tipográfico propuesto, no el logo oficial.</p>
 </footer>
 </body>
 </html>

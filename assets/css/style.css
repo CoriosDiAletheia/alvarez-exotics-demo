@@ -72,7 +72,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 1.1s}
 .slide.on{opacity:1;visibility:visible}
 .slide .slide__foto{position:absolute;inset:-2%;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .8s var(--e)}
-.js .slide.on .slide__foto img{transform:scale(1.07);transition:opacity .7s,transform 9s linear}
+.slide__foto picture,.slide__foto img,.slide__foto video{display:block;width:100%;height:100%;object-fit:cover}
+.slide__foto video{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.slide__foto video.ok{opacity:1}
 .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.35) 40%,transparent 68%),linear-gradient(to right,rgba(0,0,0,.4),transparent 55%);pointer-events:none}
 .slide__txt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(112px,15vh,160px)}
 .js .slide__txt>*{opacity:0;transform:translateY(28px);transition:opacity .5s,transform .5s var(--e)}
@@ -173,11 +175,52 @@ fieldset{border:0;min-width:0}
 .vender .error{grid-column:2;color:#b3121b;font-size:14px;margin:-14px 0;min-height:1px}
 .vender .btn{grid-column:2;justify-self:start}
 
+/* escena de la llanta */
+@property --tinte{syntax:'<color>';inherits:true;initial-value:#8b929b}
+.giro{height:520vh;background:#000;color:#fff;--tinte:#8b929b;--luz:0;transition:--tinte .7s ease}
+.giro__fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.giro__fondo{position:absolute;inset:0;opacity:var(--luz);background:radial-gradient(60% 55% at 50% 48%,color-mix(in srgb,var(--tinte) 70%,#000),color-mix(in srgb,var(--tinte) 22%,#000) 55%,#000 100%)}
+.giro__fondo::after{content:'';position:absolute;inset:66% 0 0;background:linear-gradient(rgba(255,255,255,.07),transparent 45%),linear-gradient(transparent,#000)}
+.giro__video{position:absolute;inset:0;overflow:hidden}
+.giro__video video{width:100%;height:100%;object-fit:cover;will-change:transform}
+.giro__video::after{content:'';position:absolute;inset:0;background:linear-gradient(#000,transparent 20%,transparent 75%,#000)}
+.giro__3d{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.giro__t{position:absolute;left:var(--pad);bottom:12vh;font-size:clamp(40px,6vw,96px);font-weight:500;letter-spacing:-.035em;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.6);pointer-events:none}
+.giro__t2{opacity:0}
+.giro__color{position:absolute;left:var(--pad);right:var(--pad);bottom:6vh;display:grid;grid-template-columns:repeat(5,34px) 1fr;gap:8px;align-items:center;opacity:0;visibility:hidden}
+.giro__color p{grid-column:1/-1;display:flex;flex-direction:column;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.giro__color strong{font-size:clamp(44px,7vw,112px);font-weight:500;letter-spacing:-.04em;margin-bottom:8px}
+.giro__color span{color:#d5d7db;font-size:17px}
+.giro__color i{height:3px;background:rgba(255,255,255,.25);transition:background .3s}
+.giro__color i.on{background:#fff}
+.giro__color .btn{justify-self:end}
+.rm .giro,.no-js .giro{height:100vh}
+.rm .giro__video,.rm .giro__t,.no-js .giro__t,.no-js .giro__color{display:none}
+.sin3d .giro{height:100vh}.sin3d .giro__color,.sin3d .giro__t2{display:none}
+
 /* cotizador */
 .cotiza{background:#000;color:#fff;padding:var(--sec) var(--pad)}
 .cotiza .cab p{color:#a9acb2}
-.cot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px)}
-.cot__pasos{display:flex;flex-direction:column;gap:40px}
+.cot{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:start}
+.taller{position:sticky;top:24px;height:calc(100vh - 48px);max-height:860px;min-height:440px;border-radius:var(--r);overflow:hidden;--tinte:#8b929b;transition:--tinte .6s ease;
+  background:radial-gradient(70% 60% at 50% 46%,color-mix(in srgb,var(--tinte) 78%,#26272b),color-mix(in srgb,var(--tinte) 30%,#08090a) 58%,#050506 100%)}
+.taller::before{content:'';position:absolute;inset:68% 0 0;background:linear-gradient(rgba(255,255,255,var(--brillo,.1)),transparent 40%),linear-gradient(transparent,rgba(0,0,0,.7))}
+.taller::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,var(--brillo,.1)) 46%,transparent 56%);mix-blend-mode:screen;transition:opacity .5s}
+.taller[data-acab="Brillante"]{--brillo:.16}.taller[data-acab="Metalizado"]{--brillo:.12}.taller[data-acab="Satinado"]{--brillo:.07}.taller[data-acab="Mate"]{--brillo:.015}
+.taller__3d{position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.taller__3d:active{cursor:grabbing}
+.taller__modo{position:absolute;z-index:2;left:50%;top:18px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap}
+.taller__modo label{position:relative;cursor:pointer}
+.taller__modo input{position:absolute;opacity:0;width:1px;height:1px}
+.taller__modo span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:7px;font-size:15px;font-weight:500}
+.taller__modo input:checked+span{background:#fff;color:#000}
+.taller__modo input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.taller__nombre{position:absolute;z-index:2;left:24px;bottom:20px;display:flex;flex-direction:column;line-height:1.1;pointer-events:none}
+.taller__nombre strong{font-size:clamp(24px,2.6vw,40px);font-weight:500;letter-spacing:-.02em}
+.taller__nombre span{font-size:14px;color:#d5d7db}
+.taller__pista{position:absolute;z-index:2;right:24px;bottom:22px;font-size:13px;color:#c5c8cd;pointer-events:none}
+.sin3d .taller{height:240px;min-height:0;position:relative}.sin3d .taller__pista{display:none}
+.cot__pasos{display:flex;flex-direction:column;gap:36px;min-width:0}
 .cot legend{font-weight:500;margin-bottom:16px;font-size:18px}
 .cot output{color:#a9acb2;font-weight:400}
 .colores{display:grid;grid-template-columns:repeat(6,minmax(0,64px));gap:10px;margin-bottom:18px}
@@ -188,10 +231,10 @@ fieldset{border:0;min-width:0}
 .colores input:checked+.muestra{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
 .colores input:focus-visible+.muestra{outline:2px solid #fff;outline-offset:6px}
 .cot .campo input{background:#141518;border-color:#3b3e45;color:#fff}
-.cot__res{align-self:start;position:sticky;top:104px;background:#141518;border-radius:var(--r);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:20px}
+.cot__res{background:#141518;border-radius:var(--r);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:18px}
 .cot__k,.nota{color:#a9acb2;font-size:14px}
 .globo{background:#1f4636;border-radius:4px 16px 16px 16px;padding:18px 20px;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
-.cot.sin-wrap .solo-wrap{display:none}
+.cot[data-modo="rin"] .solo-wrap,.cot[data-modo="wrap"] .solo-rin{display:none}
 
 /* catálogo */
 .catalogo{display:grid;grid-template-columns:1fr 1fr;background:#0c0d0f;color:#fff;align-items:center}
@@ -230,7 +273,13 @@ fieldset{border:0;min-width:0}
   .tile{aspect-ratio:4/5}
   .vender .error,.vender .btn{grid-column:1}
   .vender .btn{justify-self:stretch}
-  .cot__res{position:static}
+  .taller{top:8px;height:48vh;height:48svh;min-height:300px;z-index:5;box-shadow:0 14px 30px #000}
+  .taller__pista{display:none}
+  .taller__modo{top:10px}
+  .taller__nombre{left:16px;bottom:12px}
+  .giro__color{grid-template-columns:repeat(5,28px) 1fr;bottom:4vh}
+  .giro__color .btn{grid-column:1/-1;justify-self:start;margin-top:10px}
+  .giro__t{bottom:14vh}
   .catalogo>.ph{aspect-ratio:1;max-height:none}
   .catalogo__txt{padding-top:56px}
   .visita{display:block;min-height:0;padding:0 0 12px}
@@ -254,11 +303,10 @@ fieldset{border:0;min-width:0}
   .slide__txt .botones .btn{flex:0 0 auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.no-js .slide__foto img{opacity:1}
 
 /* en vertical la foto del inicio va arriba, casi cuadrada, para que el auto quepa */
 @media (max-aspect-ratio:4/5){
-  .slide .slide__foto{inset:60px 0 auto;height:108vw;max-height:66%;transform:none}
+  .slide .slide__foto{inset:96px 0 auto;height:84vw;max-height:62%;transform:none}
   .slide__foto::after{content:'';position:absolute;inset:-1px;background:linear-gradient(#000,transparent 16%,transparent 62%,#000 98%)}
   .slide::after{background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%)}
 }
